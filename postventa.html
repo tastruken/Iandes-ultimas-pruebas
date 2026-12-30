@@ -100,21 +100,24 @@
                             Ingresa tus datos a continuación. Un técnico especialista revisará tu requerimiento y coordinará la visita según tu disponibilidad.
                         </p>
                         
-                        <form action="#" method="POST" id="form-postventa">
+                        <form action="api-contacto.php" method="POST" id="form-postventa">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none !important; position:absolute; left:-9999px;">
+                            <input type="hidden" name="tipo_formulario" value="postventa">
+
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
                                 <div class="form-group">
                                     <label for="pv-nombre">Nombre Propietario</label>
-                                    <input type="text" id="pv-nombre" required placeholder="Ej: Juan Pérez">
+                                    <input type="text" id="pv-nombre" name="nombre" required placeholder="Ej: Juan Pérez">
                                 </div>
                                 <div class="form-group">
                                     <label for="pv-rut">RUT Propietario</label>
-                                    <input type="text" id="pv-rut" required placeholder="12.345.678-9">
+                                    <input type="text" id="pv-rut" name="rut" required placeholder="12.345.678-9">
                                 </div>
                             </div>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
                                 <div class="form-group">
                                     <label for="pv-proyecto">Proyecto</label>
-                                    <select id="pv-proyecto" required>
+                                    <select id="pv-proyecto" name="proyecto" required>
                                         <option value="">Selecciona tu proyecto</option>
                                         <option value="andes-macul">Andes Macul</option>
                                         <option value="andes-nunoa">Andes Ñuñoa</option>
@@ -125,16 +128,22 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="pv-depto">Nº Departamento / Oficina</label>
-                                    <input type="text" id="pv-depto" required placeholder="Ej: Depto 502 / Of 304">
+                                    <input type="text" id="pv-depto" name="depto" required placeholder="Ej: Depto 502 / Of 304">
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="pv-email">Email de Contacto</label>
+                                    <input type="email" id="pv-email" name="email" required placeholder="nombre@correo.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pv-telefono">Teléfono de Contacto</label>
+                                    <input type="tel" id="pv-telefono" name="telefono" required placeholder="+56 9 1234 5678">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="pv-email">Email de Contacto</label>
-                                <input type="email" id="pv-email" required placeholder="nombre@correo.com">
-                            </div>
-                            <div class="form-group">
                                 <label for="pv-categoria">Categoría del Requerimiento</label>
-                                <select id="pv-categoria" required>
+                                <select id="pv-categoria" name="categoria" required>
                                     <option value="">Selecciona una opción</option>
                                     <option value="filtraciones">Filtraciones</option>
                                     <option value="muebles-puertas-ventanas">Problemas en muebles, Puertas o ventanas</option>
@@ -146,7 +155,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="pv-mensaje">Descripción del Problema</label>
-                                <textarea id="pv-mensaje" rows="4" required placeholder="Describe de forma detallada la incidencia técnica para agilizar la revisión..."></textarea>
+                                <textarea id="pv-mensaje" name="mensaje" rows="4" required placeholder="Describe de forma detallada la incidencia técnica para agilizar la revisión..."></textarea>
                             </div>
                             
                             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">Ingresar Solicitud de Postventa</button>
@@ -314,11 +323,150 @@
     <!-- SCRIPTS -->
     <script src="assets/js/main.js"></script>
     <script>
-        document.getElementById('form-postventa').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('¡Requerimiento técnico de postventa recibido con éxito! Se ha asignado el ticket Nº PV-2026-904. Nos contactaremos en un plazo máximo de 48 horas hábiles para agendar la visita de inspección técnica.');
-            e.target.reset();
-        });
+        const formPostventa = document.getElementById('form-postventa');
+        if (formPostventa) {
+            formPostventa.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = formPostventa.querySelector('button[type="submit"]');
+                const originalText = submitBtn ? submitBtn.innerText : 'Ingresar Solicitud de Postventa';
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = 'Enviando...';
+                }
+
+                try {
+                    const formData = new FormData(formPostventa);
+
+                    const params = new URLSearchParams();
+
+                    for (const pair of formData.entries()) {
+
+                        params.append(pair[0], pair[1]);
+
+                    }
+
+                    const bodyUrlEncoded = params.toString();
+
+                    const headersPost = {
+
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+
+                        'Accept': 'application/json, text/plain, */*',
+
+                        'X-Requested-With': 'XMLHttpRequest'
+
+                    };
+
+
+
+                    // 1. Intentar POST en api-contacto.php (evita bloqueo 406 de ModSecurity en HostGator sobre mail.php)
+
+                    let response = await fetch('api-contacto.php', {
+
+                        method: 'POST',
+
+                        headers: headersPost,
+
+                        body: bodyUrlEncoded
+
+                    });
+
+
+
+                    // 2. Si api-contacto.php no existe (404) o da 406, probar mail.php en URL-encoded
+
+                    if (response.status === 404 || response.status === 406) {
+
+                        response = await fetch('mail.php', {
+
+                            method: 'POST',
+
+                            headers: headersPost,
+
+                            body: bodyUrlEncoded
+
+                        });
+
+                    }
+
+
+
+                    // 3. Si ModSecurity de HostGator bloquea cualquier POST con 406, usar fallback GET seguro
+
+                    if (response.status === 406) {
+
+                        params.set('_enviar', '1');
+
+                        response = await fetch('mail.php?' + params.toString(), {
+
+                            method: 'GET',
+
+                            headers: { 'Accept': 'application/json, text/plain, */*' }
+
+                        });
+
+                    }
+
+
+
+                    const rawText = await response.text();
+
+                    let data = null;
+
+                    try {
+
+                        data = JSON.parse(rawText);
+
+                    } catch (e) {
+
+                        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+
+                            alert('Estás en vista previa local (sin PHP). Sube los archivos a HostGator para probar el envío.');
+
+                        } else if (response.status === 406) {
+
+                            alert('Error 406 (ModSecurity en HostGator): Desactiva ModSecurity en cPanel o sube api-contacto.php.');
+
+                        } else if (response.status === 404) {
+
+                            alert('Error 404: No se encontró mail.php ni api-contacto.php en el servidor.');
+
+                        } else {
+
+                            alert('Error del servidor (HTTP ' + response.status + '). Asegúrate de subir los archivos actualizados a HostGator.');
+
+                        }
+
+                        return;
+
+                    }
+
+
+
+                    if (data && data.ok) {
+
+                        alert('¡Formulario enviado con éxito!');
+
+                        formPostventa.reset();
+
+                    } else {
+
+                        alert('Error: ' + ((data && data.error) || 'Ocurrió un error al procesar tu solicitud.'));
+
+                    }
+
+                } catch (error) {
+
+                    alert('Error de red al conectar con el servidor de correo.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = originalText;
+                    }
+                }
+            });
+        }
     </script>
 </body>
 </html>

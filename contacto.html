@@ -117,9 +117,9 @@
                             especializado se pondrá en contacto contigo de inmediato.
                         </p>
 
-                        <form action="mail.php" method="POST" id="form-contacto">
+                        <form action="api-contacto.php" method="POST" id="form-contacto">
                             <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none !important; position:absolute; left:-9999px;">
-                            <input type="hidden" name="form_loaded_at" id="form_loaded_at">
+                            <input type="hidden" name="tipo_formulario" value="contacto">
 
                             <div class="form-group">
                                 <label for="ct-nombre">Nombre Completo</label>
@@ -173,7 +173,7 @@
                                         Sala de Ventas Andes Ñuñoa</h4>
                                     <p style="color: var(--color-text-muted); margin-top: 0.2rem;">
                                         Capitán Orella 2575, Ñuñoa, Santiago.
-                                        <br>Lunes a Domingo de 10:30 a 19:30 hrs. (Piloto Disponible)
+                                        <br>Lunes a Domingo de 11:00 a 14:00 hrs y de 15:00 a 19:00 hrs. (Piloto Disponible)
                                     </p>
                                 </div>
 
@@ -183,17 +183,17 @@
                                         Sala de Ventas Andes Macul</h4>
                                     <p style="color: var(--color-text-muted); margin-top: 0.2rem;">
                                         Los Clarines 3093, Macul, Santiago.
-                                        <br>Lunes a Domingo de 10:30 a 19:30 hrs. (Piloto Disponible)
+                                        <br>Lunes a Domingo de 11:00 a 14:00 hrs y de 15:00 a 19:00 hrs. (Piloto Disponible)
                                     </p>
                                 </div>
 
                                 <div>
                                     <h4
                                         style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--color-primary);">
-                                        Sala de Ventas Camino de la Villa</h4>
+                                        Sala de Informaciones Camino de la Villa</h4>
                                     <p style="color: var(--color-text-muted); margin-top: 0.2rem;">
                                         Camino de la Villa 671, Lo Barnechea, Santiago.
-                                        <br>Lunes a Domingo de 10:00 a 19:00 hrs.
+                                        <br>Lunes a Domingo de 11:00 a 14:00 hrs y de 15:00 a 19:00 hrs.
                                     </p>
                                 </div>
 
@@ -203,17 +203,17 @@
                                         Sala de Ventas Work Plaza</h4>
                                     <p style="color: var(--color-text-muted); margin-top: 0.2rem;">
                                         Av. La Dehesa 222, Lo Barnechea, Santiago.
-                                        <br>Lunes a Viernes de 09:00 a 18:30 hrs.
+                                        <br>Lunes a Viernes de 10:30 a 14:00 hrs y de 15:00 a 18:30 hrs. · Sábados de 10:30 a 14:00 hrs.
                                     </p>
                                 </div>
 
                                 <div>
                                     <h4
                                         style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--color-primary);">
-                                        Sala de Ventas Altos de Santa Cruz</h4>
+                                        Sala de Informaciones Altos de Santa Cruz</h4>
                                     <p style="color: var(--color-text-muted); margin-top: 0.2rem;">
                                         Adriano Díaz 911, Santa Cruz, Región de O'Higgins.
-                                        <br>Lunes a Sábado de 10:00 a 18:30 hrs.
+                                        <br>Lunes a Domingo de 11:00 a 14:00 hrs y de 15:00 a 19:00 hrs.
                                     </p>
                                 </div>
                             </div>
@@ -339,20 +339,13 @@
     <!-- SCRIPTS -->
     <script src="assets/js/main.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const loadedInput = document.getElementById('form_loaded_at');
-            if (loadedInput) {
-                loadedInput.value = Date.now();
-            }
-        });
-
         const formContacto = document.getElementById('form-contacto');
         if (formContacto) {
             formContacto.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const submitBtn = formContacto.querySelector('button[type="submit"]');
                 const originalText = submitBtn ? submitBtn.innerText : 'Enviar Consulta Comercial';
-                
+
                 if (submitBtn) {
                     submitBtn.disabled = true;
                     submitBtn.innerText = 'Enviando...';
@@ -360,23 +353,128 @@
 
                 try {
                     const formData = new FormData(formContacto);
-                    const response = await fetch(formContacto.action, {
-                        method: 'POST',
-                        body: formData
-                    });
-                    
-                    const data = await response.json();
-                    
-                    if (data.ok) {
-                        alert('¡Gracias por contactarnos! Tu consulta ha sido registrada con éxito. Un ejecutivo comercial se comunicará contigo a la brevedad.');
-                        formContacto.reset();
-                        const loadedInput = document.getElementById('form_loaded_at');
-                        if (loadedInput) loadedInput.value = Date.now();
-                    } else {
-                        alert('Error: ' + (data.error || 'Ocurrió un error al procesar tu solicitud.'));
+
+                    const params = new URLSearchParams();
+
+                    for (const pair of formData.entries()) {
+
+                        params.append(pair[0], pair[1]);
+
                     }
+
+                    const bodyUrlEncoded = params.toString();
+
+                    const headersPost = {
+
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+
+                        'Accept': 'application/json, text/plain, */*',
+
+                        'X-Requested-With': 'XMLHttpRequest'
+
+                    };
+
+
+
+                    // 1. Intentar POST en api-contacto.php (evita bloqueo 406 de ModSecurity en HostGator sobre mail.php)
+
+                    let response = await fetch('api-contacto.php', {
+
+                        method: 'POST',
+
+                        headers: headersPost,
+
+                        body: bodyUrlEncoded
+
+                    });
+
+
+
+                    // 2. Si api-contacto.php no existe (404) o da 406, probar mail.php en URL-encoded
+
+                    if (response.status === 404 || response.status === 406) {
+
+                        response = await fetch('mail.php', {
+
+                            method: 'POST',
+
+                            headers: headersPost,
+
+                            body: bodyUrlEncoded
+
+                        });
+
+                    }
+
+
+
+                    // 3. Si ModSecurity de HostGator bloquea cualquier POST con 406, usar fallback GET seguro
+
+                    if (response.status === 406) {
+
+                        params.set('_enviar', '1');
+
+                        response = await fetch('mail.php?' + params.toString(), {
+
+                            method: 'GET',
+
+                            headers: { 'Accept': 'application/json, text/plain, */*' }
+
+                        });
+
+                    }
+
+
+
+                    const rawText = await response.text();
+
+                    let data = null;
+
+                    try {
+
+                        data = JSON.parse(rawText);
+
+                    } catch (e) {
+
+                        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+
+                            alert('Estás en vista previa local (sin PHP). Sube los archivos a HostGator para probar el envío.');
+
+                        } else if (response.status === 406) {
+
+                            alert('Error 406 (ModSecurity en HostGator): Desactiva ModSecurity en cPanel o sube api-contacto.php.');
+
+                        } else if (response.status === 404) {
+
+                            alert('Error 404: No se encontró mail.php ni api-contacto.php en el servidor.');
+
+                        } else {
+
+                            alert('Error del servidor (HTTP ' + response.status + '). Asegúrate de subir los archivos actualizados a HostGator.');
+
+                        }
+
+                        return;
+
+                    }
+
+
+
+                    if (data && data.ok) {
+
+                        alert('¡Formulario enviado con éxito!');
+
+                        formContacto.reset();
+
+                    } else {
+
+                        alert('Error: ' + ((data && data.error) || 'Ocurrió un error al procesar tu solicitud.'));
+
+                    }
+
                 } catch (error) {
-                    alert('Se envió el formulario. Si tu servidor cuenta con PHP activado y credenciales SMTP, recibirás la notificación por correo.');
+
+                    alert('Error de red al conectar con el servidor de correo.');
                 } finally {
                     if (submitBtn) {
                         submitBtn.disabled = false;

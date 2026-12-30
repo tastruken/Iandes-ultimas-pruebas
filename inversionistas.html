@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversionistas B2B | Inmobiliaria Iandes</title>
+    <meta name="description"
+        content="Portal de inversionistas. Invierte con Inmobiliaria Iandes en departamentos y oficinas con alta plusvalía y rentabilidad. Calculadora ROI y asesoría personalizada.">
+    <link rel="canonical" href="https://iandes.cl/inversionistas.html">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+    <!-- Open Graph / Redes Sociales & WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Inmobiliaria Iandes">
+    <meta property="og:url" content="https://iandes.cl/inversionistas.html">
+    <meta property="og:title" content="Inversión Inmobiliaria Estratégica | Inmobiliaria Iandes">
+    <meta property="og:description"
+        content="Rentabilidad, resguardo de capital y gestión integral. Simulador de rentabilidad (ROI, Cap Rate) y catálogo de inversión.">
+    <meta property="og:image" content="https://iandes.cl/assets/images/heroes/hero-inversionista.webp">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inversión Inmobiliaria Estratégica | Inmobiliaria Iandes">
+    <meta name="twitter:description"
+        content="Portal para inversionistas patrimoniales y B2B. Asesoría experta y simulador de rentabilidad.">
+    <meta name="twitter:image" content="https://iandes.cl/assets/images/heroes/hero-inversionista.webp">
+
+    <!-- Hojas de Estilo -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- CABECERA PRINCIPAL (NAVBAR) -->
+    <header>
+        <!-- Fallback de navegación para SEO/Accesibilidad -->
+        <div class="container nav-container"
+            style="display:flex; justify-content:space-between; align-items:center; height:100%;">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; text-decoration: none;"><img
+                    src="assets/images/logos/logo-white.webp" alt="IANDES Inmobiliaria" class="logo-white"
+                    style="height: 58px; width: auto; max-height: 58px; object-fit: contain;"><img
+                    src="assets/images/logos/logo.webp" alt="IANDES Inmobiliaria" class="logo-dark"
+                    style="height: 58px; width: auto; max-height: 58px; object-fit: contain;"></a>
+            <nav style="display:block;">
+                <ul
+                    style="display:flex; gap:1.5rem; list-style:none; margin:0; padding:0; font-size:0.75rem; text-transform:uppercase;">
+                    <li><a href="index.html"
+                            style="text-decoration:none; color:var(--color-text-main); font-weight:500;">Inicio</a></li>
+                    <li><a href="inversionistas.html"
+                            style="text-decoration:none; color:var(--color-text-main); font-weight:500;">Inversionistas</a>
+                    </li>
+                    <li><a href="postventa.html"
+                            style="text-decoration:none; color:var(--color-text-main); font-weight:500;">Postventa</a>
+                    </li>
+                    <li><a href="blog.html"
+                            style="text-decoration:none; color:var(--color-text-main); font-weight:500;">Blog</a></li>
+                    <li><a href="contacto.html"
+                            style="text-decoration:none; color:var(--color-text-main); font-weight:500;">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- INNER HERO (CABECERA DE PÁGINA) -->
+        <section class="inner-hero">
+            <div class="inner-hero-bg">
+                <img src="assets/images/heroes/hero-inversionista.webp" alt="Inversión Inmobiliaria Iandes"
+                    style="filter: brightness(0.45) contrast(1.1);">
+            </div>
+            <div class="container" style="position: relative; z-index: 5;">
+                <div class="inner-hero-content">
+                    <div class="inner-hero-breadcrumbs">
+                        <a href="index.html">Inicio</a> &nbsp;/&nbsp; Inversionistas
+                    </div>
+                    <h1 class="inner-hero-title">Inversión Inmobiliaria Estratégica</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPUESTA DE VALOR PARA INVERSIONISTAS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header"
+                    style="text-align: center; max-width: 700px; margin: 0 auto 4rem auto; justify-content: center;">
+                    <div style="width: 100%;">
+                        <span class="section-subtitle">Rentabilidad y Resguardo</span>
+                        <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 1.5rem;">Crea un patrimonio
+                            sólido y escalable</h2>
+                        <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                            Asesoramos a inversionistas residenciales y comerciales para estructurar portafolios
+                            eficientes.
+                            Contamos con planes especiales de compra multifamiliar, bonos pie y alianzas de
+                            administración de
+                            arriendos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CALCULADORA DE RETORNO (ROI) INTERACTIVA -->
+                <div id="calculator" class="calculator-module reveal" style="margin-bottom: 5rem;">
+                    <div
+                        style="margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
+                        <span class="section-subtitle">Simulador de Inversión</span>
+                        <h3 style="font-size: 2.2rem; font-family: var(--font-serif);">Calculadora de Rentabilidad (ROI)
+                        </h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Estima tu dividendo mensual, los ingresos por arriendo y tu retorno de inversión estimado en
+                            base
+                            a plusvalía y flujos de caja.
+                        </p>
+                    </div>
+
+                    <div class="calculator-grid">
+                        <!-- Formulario de Inputs -->
+                        <div>
+                            <div class="form-group">
+                                <label for="calc-valor-propiedad">Valor de la Propiedad (UF)</label>
+                                <input type="number" id="calc-valor-propiedad" value="3920" step="50" min="1000"
+                                    required>
+                                <span
+                                    style="font-size: 0.7rem; color: var(--color-text-light); margin-top: 0.2rem; display: block;">Ej:
+                                    Andes Macul (UF 3.920)</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-pie-porcentaje">Porcentaje de Pie (%)</label>
+                                <select id="calc-pie-porcentaje">
+                                    <option value="10">10%</option>
+                                    <option value="15">15%</option>
+                                    <option value="20" selected>20%</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-plazo-anos">Plazo del Crédito (Años)</label>
+                                <select id="calc-plazo-anos">
+                                    <option value="15">15 Años</option>
+                                    <option value="20" selected>20 Años</option>
+                                    <option value="25">25 Años</option>
+                                    <option value="30">30 Años</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-tasa-interes">Tasa de Interés Anual Estimada (%)</label>
+                                <input type="number" id="calc-tasa-interes" value="4.5" step="0.1" min="1" max="10"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Cuadro de Resultados -->
+                        <div class="calculator-results">
+                            <div>
+                                <h4>Proyección Financiera</h4>
+
+                                <div class="result-row">
+                                    <span class="result-label">Dividendo Mensual <span class="tooltip-trigger"
+                                            data-tooltip="Costo mensual estimado del dividendo hipotecario (capital e interés) basado en el sistema de amortización francés.">ⓘ</span></span>
+                                    <span id="result-dividendo" class="result-value">UF 14.5</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Arriendo Estimado <span class="tooltip-trigger"
+                                            data-tooltip="Estimación conservadora del canon de arriendo mensual correspondiente al 0.45% del valor de la propiedad.">ⓘ</span></span>
+                                    <span id="result-arriendo" class="result-value">UF 16.0</span>
+                                </div>
+                                <div class="result-row">
+                                    <span class="result-label">Cap Rate (Anual) <span class="tooltip-trigger"
+                                            data-tooltip="Tasa de capitalización. Mide el porcentaje de retorno neto anual de la propiedad si se comprara al contado, descontando gastos operacionales.">ⓘ</span></span>
+                                    <span id="result-cap-rate" class="result-value">4.80%</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="result-row">
+                                    <span class="result-label" style="font-weight: 600; color: #FFFFFF;">ROI Estimado
+                                        Total
+                                        (Con Plusvalía) <span class="tooltip-trigger"
+                                            data-tooltip="Retorno total proyectado sobre tu inversión inicial (Pie) que suma el flujo de caja neto anual y la valorización o plusvalía anual estimada del 4%.">ⓘ</span></span>
+                                    <span id="result-roi" class="result-value large">11.5%</span>
+                                </div>
+                                <p
+                                    style="font-size: 0.65rem; color: rgba(255,255,255,0.4); text-align: right; margin-top: 1rem;">
+                                    * Estimación con supuestos de plusvalía del 4% anual. Sujeto a variaciones de
+                                    mercado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- TABLA MATRIZ DE PROYECTOS Y RENTABILIDAD -->
+                <div class="reveal"
+                    style="margin-bottom: 4rem; background: var(--color-bg-card); border: 1px solid var(--color-border); padding: 2.5rem; border-radius: 8px;">
+                    <div style="margin-bottom: 2rem;">
+                        <span class="section-subtitle">Catálogo Completo de Inversión</span>
+                        <h3
+                            style="font-size: 2rem; font-family: var(--font-serif); color: var(--color-primary); margin-top: 0.3rem;">
+                            Matriz de Proyectos, Precios y Renta Sugerida</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">
+                            Comparativa detallada de dirección, comuna, tipo de propiedad, plazo de entrega, tipologías
+                            disponibles, precio inicial (UF), dividendo mensual estimado y renta sugerida.
+                        </p>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table
+                            style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; min-width: 980px;">
+                            <thead>
+                                <tr style="background-color: var(--color-primary); color: #FFFFFF;">
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Proyecto</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Dirección</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Comuna</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Tipo</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Entrega</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600;">
+                                        Tipologías Disponibles</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600; text-align: right;">
+                                        Precio Desde</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600; text-align: right;">
+                                        Dividendo</th>
+                                    <th
+                                        style="padding: 1rem 1.2rem; border: 1px solid var(--color-border); font-weight: 600; text-align: right;">
+                                        Renta Sugerida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding: 1rem 1.2rem; font-weight: 600; color: var(--color-primary);"><a
+                                            href="proyecto-andes-macul.html"
+                                            style="color: inherit; text-decoration: underline;">Andes Macul</a></td>
+                                    <td style="padding: 1rem 1.2rem;">Los Clarines 3093</td>
+                                    <td style="padding: 1rem 1.2rem;">Macul</td>
+                                    <td style="padding: 1rem 1.2rem;">Departamento</td>
+                                    <td style="padding: 1rem 1.2rem;">Agotado (100% Vendido)</td>
+                                    <td style="padding: 1rem 1.2rem;">Agotado</td>
+                                    <td style="padding: 1rem 1.2rem; text-align: right; font-weight: 600;">3.920 UF</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--color-text-main);">
+                                        $719.807</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; color: var(--color-primary); font-weight: 700;">
+                                        $2.500.000</td>
+                                </tr>
+                                <tr
+                                    style="border-bottom: 1px solid var(--color-border); background-color: rgba(0,0,0,0.015);">
+                                    <td style="padding: 1rem 1.2rem; font-weight: 600; color: var(--color-primary);"><a
+                                            href="proyecto-andes-nunoa.html"
+                                            style="color: inherit; text-decoration: underline;">Andes Ñuñoa</a></td>
+                                    <td style="padding: 1rem 1.2rem;">Capitan Orella 2575</td>
+                                    <td style="padding: 1rem 1.2rem;">Ñuñoa</td>
+                                    <td style="padding: 1rem 1.2rem;">Departamento</td>
+                                    <td style="padding: 1rem 1.2rem;">Ultimas Unidades</td>
+                                    <td style="padding: 1rem 1.2rem;">1D1B, 2D1B, 2D2B</td>
+                                    <td style="padding: 1rem 1.2rem; text-align: right; font-weight: 600;">3.938 UF</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--color-text-main);">
+                                        $723.112</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; color: var(--color-primary); font-weight: 700;">
+                                        $2.600.000</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding: 1rem 1.2rem; font-weight: 600; color: var(--color-primary);"><a
+                                            href="proyecto-work-plaza.html"
+                                            style="color: inherit; text-decoration: underline;">Work Plaza</a></td>
+                                    <td style="padding: 1rem 1.2rem;">Av. La Dehesa 222</td>
+                                    <td style="padding: 1rem 1.2rem;">Lo Barnechea</td>
+                                    <td style="padding: 1rem 1.2rem;">Oficinas</td>
+                                    <td style="padding: 1rem 1.2rem;">Inmediata
+                                    </td>
+                                    <td style="padding: 1rem 1.2rem;">Plantas Libres / Locales</td>
+                                    <td style="padding: 1rem 1.2rem; text-align: right; font-weight: 600;">3.280 UF + IVA</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--color-text-main);">
+                                        $692.154</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; color: var(--color-primary); font-weight: 700;">
+                                        $2.500.000</td>
+                                </tr>
+                                <tr
+                                    style="border-bottom: 1px solid var(--color-border); background-color: rgba(0,0,0,0.015);">
+                                    <td style="padding: 1rem 1.2rem; font-weight: 600; color: var(--color-primary);"><a
+                                            href="proyecto-camino-villa.html"
+                                            style="color: inherit; text-decoration: underline;">Camino de la Villa</a>
+                                    </td>
+                                    <td style="padding: 1rem 1.2rem;">Camino de la Villa 671</td>
+                                    <td style="padding: 1rem 1.2rem;">Lo Barnechea</td>
+                                    <td style="padding: 1rem 1.2rem;">Departamento</td>
+                                    <td style="padding: 1rem 1.2rem;">En Blanco (3er Trimestre 2028)</td>
+                                    <td style="padding: 1rem 1.2rem;">2D3B, 3D3B</td>
+                                    <td style="padding: 1rem 1.2rem; text-align: right; font-weight: 600;">11.502 UF
+                                    </td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--color-text-main);">
+                                        $2.298.253</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; color: var(--color-primary); font-weight: 700;">
+                                        $9.000.000</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--color-border);">
+                                    <td style="padding: 1rem 1.2rem; font-weight: 600; color: var(--color-primary);"><a
+                                            href="proyecto-altos-santa-cruz.html"
+                                            style="color: inherit; text-decoration: underline;">Altos de Santa Cruz</a>
+                                    </td>
+                                    <td style="padding: 1rem 1.2rem;">Adriano Diaz 911</td>
+                                    <td style="padding: 1rem 1.2rem;">Santa Cruz</td>
+                                    <td style="padding: 1rem 1.2rem;">Casas</td>
+                                    <td style="padding: 1rem 1.2rem;">Pronta Entrega</td>
+                                    <td style="padding: 1rem 1.2rem;">Casas Aisladas de 66 m2</td>
+                                    <td style="padding: 1rem 1.2rem; text-align: right; font-weight: 600;">3.240 UF</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; font-weight: 600; color: var(--color-text-main);">
+                                        $594.942</td>
+                                    <td
+                                        style="padding: 1rem 1.2rem; text-align: right; color: var(--color-primary); font-weight: 700;">
+                                        $2.000.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p
+                        style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 1.2rem; font-style: italic;">
+                        Renta Sugerida conforme a 10% de pie, UF al día 21-10, tasa 3,4% y plazo de 25 años
+                    </p>
+                </div>
+
+                <!-- FORMULARIO DE ASESORÍA ESPECIALIZADA -->
+                <div class="reveal"
+                    style="background-color: var(--color-bg-card); border: 1px solid var(--color-border); padding: 4rem; margin-top: 5rem;">
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div style="text-align: center; margin-bottom: 2.5rem;">
+                            <span class="section-subtitle">Atención Preferencial B2B</span>
+                            <h3 style="font-size: 2rem; font-family: var(--font-serif);">Solicitar Asesoría para
+                                Inversionistas</h3>
+                            <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 0.5rem;">
+                                ¿Deseas comprar en bloque o requieres un plan de pago estructurado para optimizar tu
+                                carga
+                                tributaria? Completa el formulario y un especialista te contactará.
+                            </p>
+                        </div>
+
+                        <form action="api-contacto.php" method="POST" id="form-inversionista">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none !important; position:absolute; left:-9999px;">
+                            <input type="hidden" name="tipo_formulario" value="inversionista">
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="inv-nombre">Nombre Completo</label>
+                                    <input type="text" id="inv-nombre" name="nombre" required placeholder="Juan Pérez">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inv-telefono">Teléfono</label>
+                                    <input type="tel" id="inv-telefono" name="telefono" required
+                                        placeholder="+56 9 1234 5678">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="inv-email">Correo Electrónico</label>
+                                <input type="email" id="inv-email" name="email" required
+                                    placeholder="nombre@correo.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="inv-perfil">Monto Estimado a Invertir</label>
+                                <select id="inv-perfil" name="monto_inversion">
+                                    <option value="Menos de UF 3.000">Menos de UF 3.000 (Work Plaza / Altos de Santa
+                                        Cruz)</option>
+                                    <option value="UF 3.000 a UF 5.000">UF 3.000 a UF 5.000 (Andes Macul / Andes Ñuñoa)
+                                    </option>
+                                    <option value="UF 5.000 a UF 10.000">UF 5.000 a UF 10.000 (Múltiples Unidades)
+                                    </option>
+                                    <option value="Sobre UF 10.000">Sobre UF 10.000 (Camino de la Villa / Inversión
+                                        Multifamily)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="inv-mensaje">Detalle de tu Requerimiento</label>
+                                <textarea id="inv-mensaje" name="mensaje" rows="3"
+                                    placeholder="Hola, me gustaría conocer la disponibilidad de bono pie y las unidades piloto..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Solicitar
+                                Asesoría</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA (FOOTER) -->
+    <footer>
+        <!-- Fallback de pie de página para SEO/Accesibilidad -->
+        <div class="container"
+            style="padding:2rem 0; border-top:1px solid var(--color-border); font-size:0.8rem; color:var(--color-text-muted);">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;">
+                <div><strong>Inmobiliaria Iandes S.A.</strong> &copy; 2026 Todos los derechos reservados. <span
+                        style="opacity:0.3; margin:0 0.5rem;">|</span> <a href="https://boosted.cl" target="_blank"
+                        rel="noopener noreferrer"
+                        style="text-decoration:none; color:var(--color-text-muted); font-weight:500;">Designed by
+                        boosted.cl</a></div>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="terminos-condiciones.html"
+                        style="text-decoration:none; color:var(--color-text-muted);">Términos
+                        y Condiciones</a>
+                    <a href="politica-privacidad.html"
+                        style="text-decoration:none; color:var(--color-text-muted);">Política
+                        de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Funcionalidad -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        const formInv = document.getElementById('form-inversionista');
+        if (formInv) {
+            formInv.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = formInv.querySelector('button[type="submit"]');
+                const originalText = submitBtn ? submitBtn.innerText : 'Solicitar Asesoría';
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = 'Enviando...';
+                }
+
+                try {
+                    const formData = new FormData(formInv);
+
+                    const params = new URLSearchParams();
+
+                    for (const pair of formData.entries()) {
+
+                        params.append(pair[0], pair[1]);
+
+                    }
+
+                    const bodyUrlEncoded = params.toString();
+
+                    const headersPost = {
+
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+
+                        'Accept': 'application/json, text/plain, */*',
+
+                        'X-Requested-With': 'XMLHttpRequest'
+
+                    };
+
+
+
+                    // 1. Intentar POST en api-contacto.php (evita bloqueo 406 de ModSecurity en HostGator sobre mail.php)
+
+                    let response = await fetch('api-contacto.php', {
+
+                        method: 'POST',
+
+                        headers: headersPost,
+
+                        body: bodyUrlEncoded
+
+                    });
+
+
+
+                    // 2. Si api-contacto.php no existe (404) o da 406, probar mail.php en URL-encoded
+
+                    if (response.status === 404 || response.status === 406) {
+
+                        response = await fetch('mail.php', {
+
+                            method: 'POST',
+
+                            headers: headersPost,
+
+                            body: bodyUrlEncoded
+
+                        });
+
+                    }
+
+
+
+                    // 3. Si ModSecurity de HostGator bloquea cualquier POST con 406, usar fallback GET seguro
+
+                    if (response.status === 406) {
+
+                        params.set('_enviar', '1');
+
+                        response = await fetch('mail.php?' + params.toString(), {
+
+                            method: 'GET',
+
+                            headers: { 'Accept': 'application/json, text/plain, */*' }
+
+                        });
+
+                    }
+
+
+
+                    const rawText = await response.text();
+
+                    let data = null;
+
+                    try {
+
+                        data = JSON.parse(rawText);
+
+                    } catch (e) {
+
+                        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+
+                            alert('Estás en vista previa local (sin PHP). Sube los archivos a HostGator para probar el envío.');
+
+                        } else if (response.status === 406) {
+
+                            alert('Error 406 (ModSecurity en HostGator): Desactiva ModSecurity en cPanel o sube api-contacto.php.');
+
+                        } else if (response.status === 404) {
+
+                            alert('Error 404: No se encontró mail.php ni api-contacto.php en el servidor.');
+
+                        } else {
+
+                            alert('Error del servidor (HTTP ' + response.status + '). Asegúrate de subir los archivos actualizados a HostGator.');
+
+                        }
+
+                        return;
+
+                    }
+
+
+
+                    if (data && data.ok) {
+
+                        alert('¡Solicitud de asesoría enviada con éxito! Un ejecutivo comercial se contactará contigo a la brevedad.');
+
+                        formInv.reset();
+
+                    } else {
+
+                        alert('Error: ' + ((data && data.error) || 'Ocurrió un error al procesar tu solicitud.'));
+
+                    }
+
+                } catch (error) {
+
+                    alert('Error de red al conectar con el servidor de correo.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = originalText;
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

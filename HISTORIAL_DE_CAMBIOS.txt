@@ -125,8 +125,13 @@ B. TEXTOS LEGALES Y VIGENCIAS DE PROMOCIONES
      * Selector de proyectos actualizado de "Work Plaza Egaña (Ñuñoa)" a
        "Work Plaza (Lo Barnechea)".
      * Título de sala de ventas actualizado a "Sala de Ventas Work Plaza" (Av. La Dehesa 222).
+     * Mensaje de confirmación: Se eliminó texto técnico de depuración sobre PHP/SMTP,
+       dejando únicamente la confirmación limpia: "¡Formulario enviado con éxito!".
    - mail.php:
      * Mapeo del backend actualizado a "'work-plaza' => 'Work Plaza (Lo Barnechea)'".
+   - postventa.html:
+     * Mensaje de confirmación: Se simplificó el texto de ticket e inspección técnica
+       a únicamente: "¡Formulario enviado con éxito!".
    - index.html:
      * Showcase de Andes Ñuñoa homologado a precio base UF 3.938.
 
@@ -255,14 +260,23 @@ PASO 7: DEFINIR ESTRATEGIA DE PUJA Y PRESUPUESTO
        mayor probabilidad de cotizar o escribir por WhatsApp.
 
 ================================================================================
-CONFIGURACIÓN DE ENVÍO DE CORREOS (PRUEBAS SMTP)
+CONFIGURACIÓN DE ENVÍO DE CORREOS Y FORMULARIOS (PRODUCCIÓN & SMTP)
 ================================================================================
-- Emisor SMTP: notificaciones.iandes@gmail.com (vía smtp.gmail.com:587)
-- Receptor de pruebas: cvalencia@boosted.cl
-- Archivos configurados: config.php y mail.php
-- Soporte: PHPMailer con STARTTLS (puerto 587) y SSL (puerto 465) adaptativo.
-- Origen permitido: iandes.cl, www.iandes.cl, localhost y 127.0.0.1.
+- Emisor SMTP: notificaciones.iandes@gmail.com (vía smtp.gmail.com:587 con STARTTLS/SSL)
+- Modo Pruebas Activo: Todos los envíos (Contacto y Postventa) dirigidos a cvalencia@boosted.cl
+- Destinos de Producción Final: contacto@iandes.cl y postventa@iandes.cl
+
+- Archivos configurados:
+  * config.php: Constantes separadas para contacto, postventa y copia CC.
+  * mail.php: Procesamiento dual inteligente según 'tipo_formulario' ('contacto' vs 'postventa').
+              Validación y formateo completo de campos técnicos (RUT, Depto/Oficina, Categoría de Falla).
+              Asuntos personalizados: "[Consulta Comercial] ..." y "[Postventa Iandes] ...".
+              Reply-To directo al solicitante para respuesta inmediata.
+              Seguridad: Honeypot anti-spam, trampa de tiempo (3 seg), rate limiting por IP, sanitización anti-inyección.
+  * assets/js/main.js: Tracking de eventos dataLayer y GA4 para ambos formularios ('lead_form_submitted' y 'postventa_form_submitted').
+- Orígenes autorizados (CORS / CSRF): iandes.cl, www.iandes.cl, localhost y 127.0.0.1.
 
 ================================================================================
 FIN DEL REPORTE
 ================================================================================
+

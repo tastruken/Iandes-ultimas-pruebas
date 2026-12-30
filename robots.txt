@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 # Excluir archivos de servidor y backend
-Disallow: /phpmailer/
 Disallow: /mail.php
 
 # Mapa del sitio XML

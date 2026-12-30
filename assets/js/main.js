@@ -38,7 +38,7 @@ async function loadHeaderFooter() {
                     const currentPath = window.location.pathname;
                     const pageName = currentPath.split('/').pop() || 'index.html';
 
-                    let activeId = 'nav-index';
+                    let activeId = null;
                     if (pageName.includes('proyecto-') || pageName.includes('proyectos-')) {
                         activeId = 'nav-proyectos';
                     } else if (pageName.includes('postventa')) {
@@ -47,13 +47,38 @@ async function loadHeaderFooter() {
                         activeId = 'nav-blog';
                     } else if (pageName.includes('contacto')) {
                         activeId = 'nav-contacto';
-                    } else if (pageName.includes('index')) {
+                    } else if (pageName === 'index.html' || pageName === '' || pageName === '/') {
                         activeId = 'nav-index';
                     }
 
                     const activeLink = document.getElementById(activeId);
                     if (activeLink) {
                         activeLink.classList.add('active');
+                    }
+
+                    // Mostrar botón Cotizar del header solo en páginas de proyecto activos con cotizador propio
+                    const cotizadorEl = document.getElementById('cotizador');
+                    const hasProjectCotizador = Boolean(cotizadorEl && cotizadorEl.dataset.agotado !== 'true');
+                    const desktopCotizarBtn = header.querySelector('.desktop-cotizar-btn');
+                    const mobileCotizarItem = header.querySelector('.mobile-only-cotizar');
+
+                    if (hasProjectCotizador) {
+                        if (desktopCotizarBtn) {
+                            desktopCotizarBtn.classList.remove('header-cotizar-hidden');
+                            desktopCotizarBtn.classList.add('caluga-cotizar');
+                            desktopCotizarBtn.setAttribute('href', '#cotizador');
+                        }
+                        if (mobileCotizarItem) {
+                            mobileCotizarItem.classList.remove('header-cotizar-hidden');
+                            const mobileCotizarLink = mobileCotizarItem.querySelector('a');
+                            if (mobileCotizarLink) {
+                                mobileCotizarLink.classList.add('caluga-cotizar');
+                                mobileCotizarLink.setAttribute('href', '#cotizador');
+                            }
+                        }
+                    } else {
+                        if (desktopCotizarBtn) desktopCotizarBtn.remove();
+                        if (mobileCotizarItem) mobileCotizarItem.remove();
                     }
 
                     // Inicializar menú móvil ahora que los nodos existen
@@ -775,6 +800,7 @@ function initInvestorCalculator() {
     const inputs = [valorPropiedadInput, piePorcentajeInput, plazoAnosInput, tasaInteresInput];
     inputs.forEach(input => {
         input.addEventListener('input', calculateROI);
+        input.addEventListener('change', calculateROI);
     });
 
     // Calcular por primera vez
@@ -1459,7 +1485,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 2. Envío de Formulario Central de Contacto
+    // 2. Envío de Formulario Central de Contacto y Postventa
     const formContacto = document.getElementById('form-contacto');
     if (formContacto) {
         formContacto.addEventListener('submit', () => {
@@ -1480,7 +1506,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const formPostventa = document.getElementById('form-postventa');
+    if (formPostventa) {
+        formPostventa.addEventListener('submit', () => {
+            const proyectoVal = document.getElementById('pv-proyecto')?.value || 'general';
+            const eventPayload = {
+                event: 'postventa_form_submitted',
+                form_id: 'form-postventa',
+                lead_project: proyectoVal
+            };
+            window.dataLayer.push(eventPayload);
+            if (typeof gtag === 'function') {
+                gtag('event', 'postventa_request', {
+                    event_category: 'Postventa',
+                    event_label: `Postventa - ${proyectoVal}`,
+                    method: 'Formulario Postventa'
+                });
+            }
+        });
+    }
+
     // 3. Apertura de Cotizador Digital Modal
+
     document.addEventListener('click', (e) => {
         const cotizarBtn = e.target.closest('.btn-open-cotizador-modal, #floorplan-cotizar-btn');
         if (cotizarBtn) {
